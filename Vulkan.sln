@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Vulkan", "Vulkan.vcxproj", "{318ED93A-FC8E-4F95-88DA-E325F7B4E768}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{318ED93A-FC8E-4F95-88DA-E325F7B4E768}.Debug|x64.ActiveCfg = Debug|x64
+		{318ED93A-FC8E-4F95-88DA-E325F7B4E768}.Debug|x64.Build.0 = Debug|x64
+		{318ED93A-FC8E-4F95-88DA-E325F7B4E768}.Debug|x86.ActiveCfg = Debug|Win32
+		{318ED93A-FC8E-4F95-88DA-E325F7B4E768}.Debug|x86.Build.0 = Debug|Win32
+		{318ED93A-FC8E-4F95-88DA-E325F7B4E768}.Release|x64.ActiveCfg = Release|x64
+		{318ED93A-FC8E-4F95-88DA-E325F7B4E768}.Release|x64.Build.0 = Release|x64
+		{318ED93A-FC8E-4F95-88DA-E325F7B4E768}.Release|x86.ActiveCfg = Release|Win32
+		{318ED93A-FC8E-4F95-88DA-E325F7B4E768}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {90F585C8-70AA-49E5-9A49-0AC7DA171F2A}
+	EndGlobalSection
+EndGlobal

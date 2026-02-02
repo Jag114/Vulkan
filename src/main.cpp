@@ -500,6 +500,21 @@ private:
 		}
 
 		vkDestroySwapchainKHR(device, swapChain, nullptr);
+
+		//SSAA
+		vkDestroyImageView(device, ssaaColorImageView, nullptr);
+		vkDestroyImage(device, ssaaColorImage, nullptr);
+		vkFreeMemory(device, ssaaColorImageMemory, nullptr);
+
+		vkDestroyImageView(device, ssaaDepthImageView, nullptr);
+		vkDestroyImage(device, ssaaDepthImage, nullptr);
+		vkFreeMemory(device, ssaaDepthImageMemory, nullptr);
+
+		vkDestroyFramebuffer(device, ssaaFramebuffer, nullptr);
+		vkDestroyRenderPass(device, ssaaRenderPass, nullptr);
+
+		vkDestroyPipeline(device, graphicsPipeline, nullptr);
+		vkDestroyPipelineLayout(device, pipelineLayout, nullptr);
 	}
 
 	void recreateSwapChain() {
@@ -516,7 +531,16 @@ private:
 
 		createSwapChain();
 		createImageViews();
-		createFramebuffers();
+
+		/* SSAA-specific */
+		createSSAAImages();
+		createSSAARenderPass();
+		createSSAAFramebuffer();
+
+		/* Pipeline zależny od render passa */
+		createGraphicsPipeline();
+
+		createFramebuffers(); // jeśli nadal używasz swapchain framebufferów
 	}
 
 	QueueFamilyIndices findQueueFamilies(VkPhysicalDevice device) {
@@ -1134,7 +1158,8 @@ private:
 		pipelineInfo.pColorBlendState = &colorBlending;
 		pipelineInfo.pDynamicState = &dynamicState;
 		pipelineInfo.layout = pipelineLayout;
-		pipelineInfo.renderPass = renderPass;
+		//pipelineInfo.renderPass = renderPass;
+		pipelineInfo.renderPass = ssaaRenderPass;
 		pipelineInfo.subpass = 0;
 		pipelineInfo.basePipelineHandle = VK_NULL_HANDLE; // Optional
 		pipelineInfo.basePipelineIndex = -1; // Optional

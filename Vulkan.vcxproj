@@ -145,6 +145,8 @@
     <ClInclude Include="src\main.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\fxaa.frag" />
+    <None Include="Resources\fxaa.vert" />
     <None Include="Resources\shader.frag" />
     <None Include="Resources\shader.vert" />
   </ItemGroup>
